@@ -1,0 +1,121 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,500&family=Inter:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 20 10% 7%;
+    --foreground: 38 25% 90%;
+
+    --card: 20 8% 11%;
+    --card-foreground: 38 25% 90%;
+
+    --popover: 20 8% 11%;
+    --popover-foreground: 38 25% 90%;
+
+    --primary: 36 85% 52%;
+    --primary-foreground: 20 10% 7%;
+
+    --secondary: 0 55% 40%;
+    --secondary-foreground: 38 25% 95%;
+
+    --muted: 20 8% 16%;
+    --muted-foreground: 30 10% 50%;
+
+    --accent: 36 75% 45%;
+    --accent-foreground: 20 10% 7%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 98%;
+
+    --border: 20 8% 18%;
+    --input: 20 8% 18%;
+    --ring: 36 85% 52%;
+
+    --radius: 0.75rem;
+
+    --sidebar-background: 20 10% 9%;
+    --sidebar-foreground: 38 25% 85%;
+    --sidebar-primary: 36 85% 52%;
+    --sidebar-primary-foreground: 20 10% 7%;
+    --sidebar-accent: 20 8% 14%;
+    --sidebar-accent-foreground: 38 25% 90%;
+    --sidebar-border: 20 8% 16%;
+    --sidebar-ring: 36 85% 52%;
+
+    --glass: 20 8% 12% / 0.6;
+    --glass-border: 38 25% 90% / 0.08;
+    --gradient-warm: linear-gradient(135deg, hsl(36, 85%, 52%), hsl(0, 55%, 40%));
+    --gradient-dark: linear-gradient(180deg, hsl(20, 10%, 7%), hsl(20, 8%, 4%));
+    --shadow-glow: 0 0 40px -10px hsl(36, 85%, 52% / 0.3);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-family: 'Inter', system-ui, sans-serif;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Playfair Display', Georgia, serif;
+  }
+}
+
+@layer components {
+  .glass-card {
+    @apply bg-card/60 backdrop-blur-xl border border-foreground/[0.08] rounded-xl;
+  }
+
+  .text-gradient {
+    @apply bg-clip-text text-transparent;
+    background-image: var(--gradient-warm);
+  }
+
+  .hover-3d {
+    perspective: 1000px;
+    transform-style: preserve-3d;
+  }
+
+  .card-3d {
+    transition: transform 0.3s ease;
+    transform-style: preserve-3d;
+  }
+
+  .card-3d:hover {
+    transform: rotateY(-5deg) rotateX(5deg) scale(1.02);
+  }
+
+  .glow-border {
+    @apply relative;
+    box-shadow: var(--shadow-glow);
+  }
+
+  .section-padding {
+    @apply px-4 sm:px-6 lg:px-8 py-16 sm:py-24;
+  }
+
+  .container-narrow {
+    @apply max-w-7xl mx-auto;
+  }
+}
+
+@layer utilities {
+  .perspective-1000 {
+    perspective: 1000px;
+  }
+
+  .preserve-3d {
+    transform-style: preserve-3d;
+  }
+
+  .backface-hidden {
+    backface-visibility: hidden;
+  }
+}
