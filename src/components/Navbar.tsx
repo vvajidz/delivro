@@ -31,7 +31,7 @@ export const Navbar = () => {
     <>
       <nav className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${scrolled ? 'glass-card shadow-lg' : 'bg-transparent'}`}>
         <div className="container-narrow flex items-center justify-between h-16 px-4 sm:px-6">
-          <Link to="/" className="font-display text-xl font-bold text-primary tracking-wide">DELIVRO</Link>
+          <Link to="/" className="font-display text-xl sm:text-2xl font-bold text-primary tracking-wide">DELIVRO</Link>
 
           <div className="hidden md:flex items-center gap-8">
             {links.map(l => (
@@ -41,35 +41,37 @@ export const Navbar = () => {
             ))}
           </div>
 
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-2 sm:gap-3">
             <Link to="/cart" className="relative p-2 hover:text-primary transition-colors">
               <ShoppingCart className="w-5 h-5" />
               {itemCount > 0 && (
-                <span className="absolute -top-1 -right-1 w-5 h-5 rounded-full bg-primary text-primary-foreground text-xs flex items-center justify-center font-bold">{itemCount}</span>
+                <span className="absolute -top-1 -right-1 w-5 h-5 rounded-full bg-primary text-primary-foreground text-[10px] flex items-center justify-center font-bold">{itemCount}</span>
               )}
             </Link>
 
             {user ? (
-              <div className="flex items-center gap-2">
-                <span className="hidden sm:block text-sm text-muted-foreground">{user.name}</span>
-                <Button variant="ghost" size="icon" onClick={logout}><LogOut className="w-4 h-4" /></Button>
+              <div className="flex items-center gap-1 sm:gap-2">
+                <span className="hidden lg:block text-sm text-muted-foreground">{user.name}</span>
+                <Button variant="ghost" size="icon" onClick={logout} className="h-9 w-9"><LogOut className="w-4 h-4" /></Button>
               </div>
             ) : (
-              <Button variant="ghost" size="sm" onClick={() => setAuthOpen(true)} className="text-foreground/70 hover:text-primary">
-                <User className="w-4 h-4 mr-1" /> Login
+              <Button variant="ghost" size="sm" onClick={() => setAuthOpen(true)} className="text-foreground/70 hover:text-primary h-9 px-2 sm:px-3">
+                <User className="w-4 h-4 sm:mr-1" /> <span className="hidden sm:inline">Login</span>
               </Button>
             )}
 
-            <button className="md:hidden p-2" onClick={() => setMobileOpen(!mobileOpen)}>
+            <button className="md:hidden p-2 ml-1" onClick={() => setMobileOpen(!mobileOpen)}>
               {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
             </button>
           </div>
         </div>
 
         {mobileOpen && (
-          <div className="md:hidden glass-card border-t border-border/50 px-4 py-4 space-y-3">
+          <div className="md:hidden glass-card border-t border-border/50 px-6 py-6 space-y-4 animate-in slide-in-from-top duration-300">
             {links.map(l => (
-              <Link key={l.to} to={l.to} onClick={() => setMobileOpen(false)} className="block text-sm font-medium text-foreground/70 hover:text-primary py-2">{l.label}</Link>
+              <Link key={l.to} to={l.to} onClick={() => setMobileOpen(false)} className={`block text-base font-medium py-2 ${location.pathname === l.to ? 'text-primary' : 'text-foreground/70'}`}>
+                {l.label}
+              </Link>
             ))}
           </div>
         )}

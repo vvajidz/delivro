@@ -38,7 +38,7 @@ export const HeroSection = () => {
             initial={{ opacity: 0, y: 40 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.4, duration: 0.8 }}
-            className="font-display text-5xl sm:text-7xl lg:text-8xl font-bold mb-6 leading-tight"
+            className="font-display text-4xl sm:text-6xl lg:text-7xl xl:text-8xl font-bold mb-6 leading-[1.1]"
           >
             Taste the<br /><span className="text-gradient">Extraordinary</span>
           </motion.h1>
@@ -46,7 +46,7 @@ export const HeroSection = () => {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.6 }}
-            className="text-foreground/60 text-lg sm:text-xl max-w-lg mx-auto mb-10"
+            className="text-foreground/60 text-base sm:text-lg lg:text-xl max-w-lg mx-auto mb-8 sm:mb-10"
           >
             Where culinary artistry meets unforgettable moments
           </motion.p>
@@ -54,12 +54,12 @@ export const HeroSection = () => {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.8 }}
-            className="flex gap-4 justify-center"
+            className="flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center"
           >
-            <Button asChild size="lg" className="text-base px-8">
+            <Button asChild size="lg" className="text-base px-8 h-12 sm:h-14">
               <Link to="/menu">Explore Menu</Link>
             </Button>
-            <Button asChild variant="outline" size="lg" className="text-base px-8 border-foreground/20 hover:bg-foreground/5">
+            <Button asChild variant="outline" size="lg" className="text-base px-8 h-12 sm:h-14 border-foreground/20 hover:bg-foreground/5">
               <Link to="/menu">Reserve Table</Link>
             </Button>
           </motion.div>

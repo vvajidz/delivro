@@ -59,21 +59,21 @@ const Cart = () => {
             <div className="grid lg:grid-cols-5 gap-8">
               <div className="lg:col-span-3 space-y-4">
                 {items.map((ci, i) => (
-                  <motion.div key={ci.item.id} initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: i * 0.05 }} className="glass-card p-4 flex items-center gap-4">
-                    <div className="w-16 h-16 rounded-lg overflow-hidden flex-shrink-0">
+                  <motion.div key={ci.item.id} initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: i * 0.05 }} className="glass-card p-4 flex flex-wrap sm:flex-nowrap items-center gap-4">
+                    <div className="w-20 h-20 sm:w-16 sm:h-16 rounded-lg overflow-hidden flex-shrink-0">
                       <img src={ci.item.image} alt={ci.item.name} className="w-full h-full object-cover" />
                     </div>
                     <div className="flex-1 min-w-0">
-                      <h3 className="font-semibold truncate">{ci.item.name}</h3>
+                      <h3 className="font-semibold truncate text-base sm:text-sm">{ci.item.name}</h3>
                       <p className="text-primary font-bold">${ci.item.price}</p>
                     </div>
-                    <div className="flex items-center gap-2">
+                    <div className="flex items-center gap-3 sm:gap-2 bg-muted/50 rounded-lg px-2 py-1">
                       <button onClick={() => updateQuantity(ci.item.id, ci.quantity - 1)} className="p-1 hover:text-primary"><Minus className="w-4 h-4" /></button>
-                      <span className="w-6 text-center font-bold">{ci.quantity}</span>
+                      <span className="w-6 text-center font-bold text-sm">{ci.quantity}</span>
                       <button onClick={() => updateQuantity(ci.item.id, ci.quantity + 1)} className="p-1 hover:text-primary"><Plus className="w-4 h-4" /></button>
                     </div>
-                    <span className="font-bold w-16 text-right">${(ci.item.price * ci.quantity).toFixed(2)}</span>
-                    <button onClick={() => removeFromCart(ci.item.id)} className="p-1 text-muted-foreground hover:text-destructive"><Trash2 className="w-4 h-4" /></button>
+                    <div className="hidden sm:block font-bold w-16 text-right">${(ci.item.price * ci.quantity).toFixed(2)}</div>
+                    <button onClick={() => removeFromCart(ci.item.id)} className="p-2 text-muted-foreground hover:text-destructive transition-colors"><Trash2 className="w-4 h-4" /></button>
                   </motion.div>
                 ))}
               </div>

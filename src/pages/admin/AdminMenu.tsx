@@ -69,23 +69,23 @@ const AdminMenu = () => {
           <Button onClick={openNew}><Plus className="w-4 h-4 mr-2" /> Add Item</Button>
         </div>
 
-        <div className="space-y-3">
+        <div className="space-y-4">
           {items.map(item => (
-            <div key={item.id} className="glass-card p-4 flex items-center gap-4">
-              <div className="w-14 h-14 rounded-lg overflow-hidden flex-shrink-0 bg-muted">
+            <div key={item.id} className="glass-card p-4 flex items-center gap-4 hover:bg-muted/30 transition-colors">
+              <div className="w-16 h-16 sm:w-14 sm:h-14 rounded-lg overflow-hidden flex-shrink-0 bg-muted">
                 {item.image ? (
                   <img src={item.image} alt={item.name} className="w-full h-full object-cover" />
                 ) : (
-                  <div className="w-full h-full flex items-center justify-center text-muted-foreground"><ImagePlus className="w-5 h-5" /></div>
+                  <div className="w-full h-full flex items-center justify-center text-muted-foreground"><ImagePlus className="w-6 h-6" /></div>
                 )}
               </div>
               <div className="flex-1 min-w-0">
-                <h3 className="font-semibold truncate">{item.name}</h3>
-                <p className="text-xs text-muted-foreground">{item.category} • ${item.price}</p>
+                <h3 className="font-semibold truncate text-base sm:text-sm">{item.name}</h3>
+                <p className="text-xs text-muted-foreground font-medium">{item.category} • <span className="text-primary">${item.price}</span></p>
               </div>
-              <div className="flex gap-2">
-                <Button variant="ghost" size="icon" onClick={() => openEdit(item)}><Pencil className="w-4 h-4" /></Button>
-                <Button variant="ghost" size="icon" onClick={() => handleDelete(item.id)} className="text-destructive"><Trash2 className="w-4 h-4" /></Button>
+              <div className="flex gap-1 sm:gap-2">
+                <Button variant="ghost" size="icon" onClick={() => openEdit(item)} className="h-9 w-9"><Pencil className="w-4 h-4" /></Button>
+                <Button variant="ghost" size="icon" onClick={() => handleDelete(item.id)} className="h-9 w-9 text-destructive hover:bg-destructive/10"><Trash2 className="w-4 h-4" /></Button>
               </div>
             </div>
           ))}

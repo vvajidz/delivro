@@ -27,40 +27,42 @@ const FoodDetail = () => {
             <ArrowLeft className="w-4 h-4" /> Back to Menu
           </Link>
 
-          <div className="grid md:grid-cols-2 gap-12">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 sm:gap-12 lg:gap-16">
             <motion.div
               initial={{ opacity: 0, rotateY: -15, x: -50 }}
               animate={{ opacity: 1, rotateY: 0, x: 0 }}
               transition={{ duration: 0.8 }}
               className="perspective-1000"
             >
-              <div className="preserve-3d glass-card rounded-2xl h-80 sm:h-96 overflow-hidden">
+              <div className="preserve-3d glass-card rounded-2xl h-64 sm:h-80 md:h-96 overflow-hidden">
                 <img src={item.image} alt={item.name} className="w-full h-full object-cover" />
               </div>
             </motion.div>
 
-            <motion.div initial={{ opacity: 0, x: 50 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.6, delay: 0.2 }}>
-              {item.popular && <span className="inline-block bg-primary/10 text-primary text-xs font-bold px-3 py-1 rounded-full mb-4">⭐ Popular Choice</span>}
-              <h1 className="font-display text-3xl sm:text-4xl font-bold mb-4">{item.name}</h1>
-              <div className="flex items-center gap-3 mb-4">
-                <div className="flex items-center gap-1"><Star className="w-5 h-5 fill-primary text-primary" /><span className="font-medium">{item.rating}</span></div>
+            <motion.div initial={{ opacity: 0, x: 50 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.6, delay: 0.2 }} className="flex flex-col">
+              {item.popular && <div className="mb-4"><span className="inline-block bg-primary/10 text-primary text-[10px] sm:text-xs font-bold px-3 py-1 rounded-full">⭐ Popular Choice</span></div>}
+              <h1 className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold mb-4">{item.name}</h1>
+              <div className="flex items-center gap-3 mb-6">
+                <div className="flex items-center gap-1 bg-primary/10 px-2 py-1 rounded-md"><Star className="w-4 h-4 fill-primary text-primary" /><span className="font-bold text-primary">{item.rating}</span></div>
                 <span className="text-muted-foreground">•</span>
-                <span className="text-muted-foreground text-sm">{item.category}</span>
+                <span className="text-muted-foreground text-sm font-medium">{item.category}</span>
               </div>
-              <p className="text-muted-foreground leading-relaxed mb-8">{item.description}</p>
+              <p className="text-muted-foreground text-base sm:text-lg leading-relaxed mb-8">{item.description}</p>
 
-              <div className="flex items-center gap-6 mb-8">
-                <span className="font-display text-4xl font-bold text-primary">${item.price}</span>
-                <div className="flex items-center gap-3 glass-card rounded-lg px-2 py-1">
-                  <button onClick={() => setQty(q => Math.max(1, q - 1))} className="p-1 hover:text-primary transition-colors"><Minus className="w-4 h-4" /></button>
-                  <span className="w-8 text-center font-bold">{qty}</span>
-                  <button onClick={() => setQty(q => q + 1)} className="p-1 hover:text-primary transition-colors"><Plus className="w-4 h-4" /></button>
+              <div className="mt-auto">
+                <div className="flex flex-wrap items-center gap-6 mb-8">
+                  <span className="font-display text-4xl sm:text-5xl font-bold text-primary">${item.price}</span>
+                  <div className="flex items-center gap-3 glass-card rounded-xl px-3 py-2">
+                    <button onClick={() => setQty(q => Math.max(1, q - 1))} className="p-1 hover:text-primary transition-colors"><Minus className="w-4 h-4" /></button>
+                    <span className="w-8 text-center font-bold text-lg">{qty}</span>
+                    <button onClick={() => setQty(q => q + 1)} className="p-1 hover:text-primary transition-colors"><Plus className="w-4 h-4" /></button>
+                  </div>
                 </div>
-              </div>
 
-              <Button size="lg" className="w-full sm:w-auto px-12" onClick={() => { addToCart(item, qty); toast.success(`${qty}x ${item.name} added to cart`); }}>
-                Add to Cart — ${(item.price * qty).toFixed(2)}
-              </Button>
+                <Button size="lg" className="w-full h-14 text-lg font-bold" onClick={() => { addToCart(item, qty); toast.success(`${qty}x ${item.name} added to cart`); }}>
+                  Add to Cart — ${(item.price * qty).toFixed(2)}
+                </Button>
+              </div>
             </motion.div>
           </div>
 
